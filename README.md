@@ -40,7 +40,7 @@ npm run dev
 
 `seed/` contains word sets you can load into any database:
 
-- `seed/italian-a2/`: nine Italian A2 sets (daily routine, home, food and restaurants, shopping and clothes, travel, in town, free time, describing people, weather), about 250 cards.
+- `seed/italian-a2/`: ten Italian A2 sets (daily routine, home, food and restaurants, shopping and clothes, travel, in town, free time, describing people, weather, indefinite pronouns and adverbs), about 280 cards.
 - `seed/italian-b1/`: eight Italian B1 sets (work, feelings, useful verbs, connectors, environment and society, health, media, idioms), about 220 cards.
 
 By default the command loads every folder; pass folders to load only those, e.g. `npm run db:seed -- --owner you@example.com seed/italian-a2`.
