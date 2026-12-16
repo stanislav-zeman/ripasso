@@ -42,6 +42,8 @@ npm run dev
 
 - `seed/italian-a2/`: eleven Italian A2 sets (daily routine, home, food and restaurants, shopping and clothes, travel, in town, free time, describing people, weather, indefinite pronouns and adverbs, irregular past participles), about 310 cards.
 - `seed/italian-b1/`: ten Italian B1 sets (work, feelings, useful verbs, connectors, environment and society, health, media, idioms, informal phrases, less common irregular past participles), about 270 cards.
+- `seed/italian-everyday/`: nineteen Italian A1–A2 topic sets for everyday life (family, days and months, the body, places in town, transport, travelling, nature, furniture, housework, kitchen, pantry, vegetables, fruit, grocery shopping, hobbies, school, technology, jobs, animals), about 590 cards. None of their terms repeat the A2 and B1 sets.
+- `seed/italian-everyday-advanced/`: thirteen Italian B1–B2 sets on the same everyday themes, harder (city life, renting and the flat, cooking techniques, money and banking, bureaucracy, travel problems, digital life, university, character, cars and driving, everyday verb phrases, tools and DIY, crime and justice), about 370 cards.
 
 By default the command loads every folder; pass folders to load only those, e.g. `npm run db:seed -- --owner you@example.com seed/italian-a2`.
 
