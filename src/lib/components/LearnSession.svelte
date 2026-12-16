@@ -53,9 +53,9 @@
 		else next(requeue(queue, { ...item, misses: item.misses + 1 }));
 	}
 
-	function onwrite(verdict: Verdict, ms: number) {
+	function onwrite(verdict: Verdict, ms: number, hints: number) {
 		const item = queue[0];
-		recordReview(item.card.id, ratingFor(verdict, item, ms));
+		recordReview(item.card.id, ratingFor(verdict, item, ms, hints));
 		if (verdict === 'wrong') {
 			next(requeue(queue, { ...item, misses: item.misses + 1 }));
 		} else {

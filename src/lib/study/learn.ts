@@ -31,10 +31,13 @@ export function requeue(queue: LearnItem[], item: LearnItem) {
 	return rest;
 }
 
-/** Maps a typed answer to an FSRS rating. Quick, first-try answers to known cards count as Easy. */
-export function ratingFor(verdict: Verdict, item: LearnItem, ms: number): Grade {
+/**
+ * Maps a typed answer to an FSRS rating. Quick, first-try answers to known cards count as Easy;
+ * answers that needed hints count as Hard.
+ */
+export function ratingFor(verdict: Verdict, item: LearnItem, ms: number, hints = 0): Grade {
 	if (verdict === 'wrong') return Rating.Again;
-	if (verdict === 'accent' || item.misses > 0) return Rating.Hard;
+	if (verdict === 'accent' || item.misses > 0 || hints > 0) return Rating.Hard;
 	if (item.card.state === 2 && ms < 4000) return Rating.Easy;
 	return Rating.Good;
 }

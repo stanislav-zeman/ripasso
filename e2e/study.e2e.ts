@@ -63,6 +63,29 @@ test('write mode: accents, articles, and a retry round for misses', async ({ pag
 	await expect(page.getByText('Round 2 done: 1/1 correct')).toBeVisible();
 });
 
+test('write mode: hints reveal one letter at a time, never the last one', async ({ page }) => {
+	await signUp(page, 'Hana');
+	const url = await createSet(page, { title: 'Pistas', cards: [['la casa', 'the house']] });
+	await page.goto(`${url}/write`);
+
+	const input = page.getByLabel('Type the answer');
+	const hint = page.getByRole('button', { name: /^Hint/ });
+	await input.fill('lx');
+	await hint.click(); // keeps the correct "l", replaces the typo
+	await expect(input).toHaveValue('la');
+	await hint.click(); // the space comes with the next letter
+	await expect(input).toHaveValue('la c');
+	await hint.click();
+	await hint.click();
+	await expect(input).toHaveValue('la cas');
+	await expect(hint).toBeDisabled();
+	await expect(hint).toHaveText('Hint (4)');
+
+	await input.press('a');
+	await page.getByRole('button', { name: 'Answer' }).click();
+	await expect(page.getByText('Correct! · 4 hints')).toBeVisible();
+});
+
 test('test mode: multiple choice with a score and the mistakes', async ({ page }) => {
 	await signUp(page, 'Rosa');
 	const url = await createSet(page, { title: 'Prueba' });

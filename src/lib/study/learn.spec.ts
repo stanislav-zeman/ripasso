@@ -30,5 +30,7 @@ describe('learn queue', () => {
 		expect(ratingFor('correct', fresh, 1000)).toBe(Rating.Easy);
 		expect(ratingFor('correct', fresh, 9000)).toBe(Rating.Good);
 		expect(ratingFor('correct', { ...fresh, misses: 1 }, 1000)).toBe(Rating.Hard);
+		expect(ratingFor('correct', fresh, 1000, 2)).toBe(Rating.Hard);
+		expect(ratingFor('wrong', fresh, 1000, 2)).toBe(Rating.Again);
 	});
 });

@@ -37,13 +37,17 @@
 	}
 	start();
 
-	function onresult(verdict: Verdict) {
+	function onresult(verdict: Verdict, _ms: number, hints: number) {
 		const card = items[index];
 		if (data.user && !reviewed.has(card.id)) {
 			reviewed.add(card.id);
 			recordReview(
 				card.id,
-				verdict === 'correct' ? Rating.Good : verdict === 'accent' ? Rating.Hard : Rating.Again
+				verdict === 'wrong'
+					? Rating.Again
+					: verdict === 'accent' || hints
+						? Rating.Hard
+						: Rating.Good
 			);
 		}
 		if (verdict === 'wrong') missed.push(card);

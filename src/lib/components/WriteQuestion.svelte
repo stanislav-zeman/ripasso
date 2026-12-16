@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { tick } from 'svelte';
 	import { grade, type Verdict } from '#lib/grade.ts';
+	import { nextHint } from '#lib/hint.ts';
 	import { LANGUAGES } from '#lib/languages.ts';
 	import { play } from '#lib/sound.svelte.ts';
 	import AccentBar from './AccentBar.svelte';
@@ -11,8 +12,11 @@
 		promptLang: string;
 		answer: string;
 		answerLang: string;
-		/** Called once the learner moves on. `verdict` includes a manual "I was right" override. */
-		onresult: (verdict: Verdict, ms: number) => void;
+		/**
+		 * Called once the learner moves on. `verdict` includes a manual "I was right" override;
+		 * `hints` is how many letters the learner asked for.
+		 */
+		onresult: (verdict: Verdict, ms: number, hints: number) => void;
 	}
 
 	let { prompt, promptLang, answer, answerLang, onresult }: Props = $props();
@@ -21,6 +25,8 @@
 
 	let value = $state('');
 	let verdict = $state<Verdict | null>(null);
+	let hints = $state(0);
+	const hint = $derived(nextHint(value, answer));
 	let input = $state<HTMLInputElement>();
 	let continueButton = $state<HTMLButtonElement>();
 	const started = performance.now();
@@ -48,7 +54,15 @@
 	function finish(v: Verdict) {
 		if (finished) return;
 		finished = true;
-		onresult(v, elapsed);
+		onresult(v, elapsed, hints);
+	}
+
+	function showHint() {
+		if (!hint || !input) return;
+		value = hint;
+		hints++;
+		input.focus();
+		input.setSelectionRange(hint.length, hint.length);
 	}
 </script>
 
@@ -84,6 +98,16 @@
 					<button
 						type="button"
 						class="btn-ghost"
+						disabled={!hint}
+						title={hint ? 'Show the next letter' : 'The last letter is up to you'}
+						onmousedown={(e) => e.preventDefault()}
+						onclick={showHint}
+					>
+						Hint{hints ? ` (${hints})` : ''}
+					</button>
+					<button
+						type="button"
+						class="btn-ghost"
 						onclick={() => {
 							elapsed = performance.now() - started;
 							verdict = 'wrong';
@@ -96,7 +120,12 @@
 				</div>
 			</div>
 		{:else if verdict === 'correct'}
-			<p class="font-semibold text-good" role="status">Correct!</p>
+			<p class="font-semibold text-good" role="status">
+				Correct!
+				{#if hints}
+					<span class="font-normal text-muted">· {hints === 1 ? '1 hint' : `${hints} hints`}</span>
+				{/if}
+			</p>
 		{:else}
 			<div
 				class="space-y-3 rounded-lg p-4 {verdict === 'accent' ? 'bg-warn/10' : 'bg-bad/10'}"
